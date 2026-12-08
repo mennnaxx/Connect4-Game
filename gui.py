@@ -61,8 +61,40 @@ class ConnectFourGUI:
     # Member 2 - Win / draw handling in the GUI
     # ---------------------------------------------------------------
     def finish_if_needed(self, piece):
-        # TODO (Member 2): announce win/draw, set self.game_over, return True/False
-        pass
+         
+         if winning_move(self.board, piece):
+
+            self.game_over = True
+
+            if piece == PLAYER_PIECE:
+                message = "You win!"
+                color = PLAYER_COLOR
+            else:
+                message = "AI wins!"
+                color = AI_COLOR
+
+            self.status.config(
+                text=message,
+                fg=color
+            )
+
+            self.draw_board()
+            return True
+
+         if len(get_valid_locations(self.board)) == 0:
+
+            self.game_over = True
+
+            self.status.config(
+                text="It's a draw!",
+                fg=TEXT_COLOR
+            )
+
+            self.draw_board()
+            return True
+
+            return False
+
 
 
     # ---------------------------------------------------------------
