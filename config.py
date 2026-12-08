@@ -1,0 +1,38 @@
+# Board dimensions
+ROW_COUNT = 6
+COLUMN_COUNT = 7
+WINDOW_LENGTH = 4
+
+# Players
+PLAYER = 0
+AI = 1
+
+# Pieces
+EMPTY = 0
+PLAYER_PIECE = 1
+AI_PIECE = 2
+
+# Tkinter GUI colors
+BOARD_COLOR = "#1565C0"
+BACKGROUND_COLOR = "#F3F5F7"
+PLAYER_COLOR = "#F44336"
+AI_COLOR = "#FFD600"
+EMPTY_COLOR = "#FFFFFF"
+TEXT_COLOR = "#202124"
+
+# GUI
+CELL_SIZE = 78
+PADDING = 7
+PREVIEW_HEIGHT = 48
+
+# AI
+AI_DEPTH = 5
+
+
+DIFFICULTY_LEVELS = {
+    "Easy": 2,
+    "Medium": 4,
+    "Hard": 6
+}
+
+DEFAULT_DIFFICULTY = "Medium"
