@@ -69,7 +69,13 @@ class Connect4GUI:
     # OWNER: Member 4 - difficulty setting
     # ===========================================================
     def change_settings(self, _value=None):
-        pass
+         if self.is_pvp:
+            return
+         self.difficulty = self.diff_var.get()
+         self.status_label.config(
+            text=f"ARENA STATUS: READY   |   LEVEL: {self.difficulty.upper()}"
+        )
+
 
     # ===========================================================
     # OWNER: Member 6 - graphics
