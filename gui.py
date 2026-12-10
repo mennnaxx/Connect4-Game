@@ -38,11 +38,15 @@ class Connect4GUI:
     # ===========================================================
     # OWNER: Member 1 - game start (PvP / PvAI)
     # ===========================================================
+
     def start_game_vs_ai(self):
-        pass
+        self.is_pvp = False
+        self.setup_game_arena()
 
     def start_game_vs_player(self):
-        pass
+        self.is_pvp = True
+        self.setup_game_arena()
+
 
     # ===========================================================
     # OWNER: Member 5 - build the interface
@@ -103,4 +107,6 @@ class Connect4GUI:
 # OWNER: Member 1 - run_game() - main entry point
 # ===============================================================
 def run_game():
-    pass
+    root = tk.Tk()
+    Connect4GUI(root)
+    root.mainloop()

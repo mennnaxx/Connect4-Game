@@ -18,4 +18,5 @@ def minimax_pruned(board, depth, alpha, beta, maximizingPlayer):
 # ---------------------------------------------------------------
 
 def choose_ai_move(board, depth):
-    pass
+     col, _ = minimax_pruned(board, depth, float("-inf"), float("inf"), True)
+     return col
