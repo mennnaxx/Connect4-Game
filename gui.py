@@ -91,7 +91,36 @@ class Connect4GUI:
     # OWNER: Member 2 - game end check
     # ===========================================================
     def finish_if_needed(self, piece):
-        pass
+        if winning_move(self.board, piece):
+            self.game_over = True
+            if piece == PLAYER_PIECE:
+                winner_text = "YOU WIN! (RED NEON)"
+                color = CYBER_RED
+                title = "ARENA VICTORY"
+                msg = f"Match Concluded! {winner_text}"
+            elif self.is_pvp:
+                winner_text = "PLAYER 2 WINS! (GOLD NEON)"
+                color = CYBER_GOLD
+                title = "ARENA VICTORY"
+                msg = f"Match Concluded! {winner_text}"
+            else:
+                winner_text = "AI WINS! (GOLD NEON)"
+                color = CYBER_GOLD
+                title = "ARENA DEFEAT"
+                msg = "AI has Won the Match! Better luck next time."
+
+            self.turn_label.config(text=winner_text, fg=color)
+            self.play_sound("win")
+            messagebox.showinfo(title, msg)
+            return True
+
+        if len(get_valid_locations(self.board)) == 0:
+            self.game_over = True
+            self.turn_label.config(text="ARENA DRAW — NO WINNER", fg=CYBER_CYAN)
+            messagebox.showinfo("ARENA DRAW", "The grid is fully saturated! Match is a Draw.")
+            return True
+
+        return False
 
     # ===========================================================
     # OWNER: Member 7 - moves and turns
