@@ -61,13 +61,33 @@ class Connect4GUI:
     # OWNER: Member 3 - sound engine + restart
     # ===========================================================
     def play_sound(self, kind="player"):
-        pass
+        if not self.sound_enabled:
+            return
+        try:
+            if kind == "player":
+                winsound.PlaySound("SystemAsterisk", winsound.SND_ALIAS | winsound.SND_ASYNC)
+            elif kind == "ai":
+                winsound.PlaySound("SystemHand", winsound.SND_ALIAS | winsound.SND_ASYNC)
+            elif kind == "win":
+                winsound.PlaySound("SystemExclamation", winsound.SND_ALIAS | winsound.SND_ASYNC)
+        except RuntimeError:
+            pass
 
     def toggle_sound(self):
-        pass
+        self.sound_enabled = not self.sound_enabled
+        self.sound_btn.config(
+            text="🔊 Sound: ON" if self.sound_enabled else "🔇 Sound: OFF",
+            fg=CYBER_CYAN if self.sound_enabled else MUTED_TEXT
+        )
 
     def reset_game(self):
-        pass
+        self.board = create_board()
+        self.game_over = False
+        self.turn = PLAYER
+        self.turn_label.config(text="YOUR TURN (RED NEON)", fg=CYBER_RED)
+        mode_status = f"LEVEL: {self.difficulty.upper()}" if not self.is_pvp else "MODE: 2 PLAYERS"
+        self.status_label.config(text=f"ARENA STATUS: READY   |   {mode_status}")
+        self.draw_board()
 
     # ===========================================================
     # OWNER: Member 4 - difficulty setting
