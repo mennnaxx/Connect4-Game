@@ -121,9 +121,6 @@ The application features a Cyber Arena-inspired interface, including:
 - Interactive buttons and visual feedback.
 - Dynamic piece previews.
 
-## Authors
-
-Developed as a Python game development project, combining graphical interface design, game logic, and Artificial Intelligence.
 
 ---
 
