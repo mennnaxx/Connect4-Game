@@ -97,10 +97,83 @@ class Connect4GUI:
     # OWNER: Member 7 - moves and turns
     # ===========================================================
     def handle_click(self, event):
-        pass
+            if self.game_over:
+                return
+            if not self.is_pvp and self.turn != PLAYER:
+                return
+    
+            col = event.x // self.arena_cell_size
+            if not is_valid_location(self.board, col):
+                return
+    
+            row = get_next_open_row(self.board, col)
+            current_piece = PLAYER_PIECE if self.turn == PLAYER else AI_PIECE
+    
+            drop_piece(self.board, row, col, current_piece)
+            self.play_sound("player" if self.turn == PLAYER else "ai")
+            self.draw_board()
+    
+            if winning_move(self.board, current_piece):
+                self.game_over = True
+                winner_text = "YOU WIN! (RED NEON)" if self.turn == PLAYER else "PLAYER 2 WINS! (GOLD NEON)"
+                self.turn_label.config(text=winner_text, fg=CYBER_RED if self.turn == PLAYER else CYBER_GOLD)
+                self.play_sound("win")
+                messagebox.showinfo("ARENA VICTORY", f"Match Concluded! {winner_text}")
+                return
+    
+            if len(get_valid_locations(self.board)) == 0:
+                self.game_over = True
+                self.turn_label.config(text="ARENA DRAW — NO WINNER", fg=CYBER_CYAN)
+                messagebox.showinfo("ARENA DRAW", "The grid is fully saturated! Match is a Draw.")
+                return
+    
+            if self.is_pvp:
+                self.turn = AI if self.turn == PLAYER else PLAYER
+                turn_name = "PLAYER 1 (RED NEON)" if self.turn == PLAYER else "PLAYER 2 (GOLD NEON)"
+                color = CYBER_RED if self.turn == PLAYER else CYBER_GOLD
+                self.turn_label.config(text=f"CURRENT TURN: {turn_name}", fg=color)
+                self.draw_board()
+            else:
+                self.turn = AI
+                self.turn_label.config(text="AI THINKING...", fg=CYBER_GOLD)
+                self.status_label.config(text=f"ARENA STATUS: AI TURN   |   LEVEL: {self.difficulty.upper()}")
+                self.root.update_idletasks()
+                # 500ms delay so player sound finishes cleanly before AI sound plays
+                self.root.after(500, self.ai_move)
 
     def ai_move(self):
-        pass
+            if self.game_over:
+                return
+    
+            depth = DIFFICULTY_LEVELS[self.difficulty]
+            col = choose_ai_move(self.board, depth)
+    
+            if col is not None and is_valid_location(self.board, col):
+                row = get_next_open_row(self.board, col)
+                drop_piece(self.board, row, col, AI_PIECE)
+                self.play_sound("ai")
+                self.draw_board()
+    
+                self.status_label.config(
+                    text=f"ARENA STATUS: READY   |   LEVEL: {self.difficulty.upper()}"
+                )
+    
+                if winning_move(self.board, AI_PIECE):
+                    self.game_over = True
+                    self.turn_label.config(text="AI WINS! (GOLD NEON)", fg=CYBER_GOLD)
+                    self.play_sound("win")
+                    messagebox.showinfo("ARENA DEFEAT", "AI has Won the Match! Better luck next time.")
+                    return
+    
+                if len(get_valid_locations(self.board)) == 0:
+                    self.game_over = True
+                    self.turn_label.config(text="ARENA DRAW — NO WINNER", fg=CYBER_CYAN)
+                    messagebox.showinfo("ARENA DRAW", "The grid is fully saturated! Match is a Draw.")
+                    return
+    
+            self.turn = PLAYER
+            self.turn_label.config(text="YOUR TURN (RED NEON)", fg=CYBER_RED)
+            self.draw_board()
 
 
 # ===============================================================
